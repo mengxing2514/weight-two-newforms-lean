@@ -6,6 +6,8 @@ authors:
   - family-names: Chen
     given-names: Wenxuan
     orcid: "https://orcid.org/0009-0007-1108-7147"
+repository-code: "https://github.com/mengxing2514/weight-two-newforms-lean"
+license-url: "https://github.com/mengxing2514/weight-two-newforms-lean/blob/main/LICENSE"
 abstract: >-
   Lean checks of selected local comparisons, filtered intersection bounds
   and interpolation identities used in the study of weight two newforms.
@@ -14,3 +16,12 @@ keywords:
   - local rings
   - filtered subspaces
   - Lagrange interpolation
+references:
+  - type: article
+    status: preprint
+    authors:
+      - family-names: Chen
+        given-names: Wenxuan
+        orcid: "https://orcid.org/0009-0007-1108-7147"
+    title: "The Generalized Riemann Hypothesis for Weight Two Newforms, Their Symmetric Powers and Rankin–Selberg Convolutions"
+    url: "https://hexagonmath.org/abs/2612.04936v1"

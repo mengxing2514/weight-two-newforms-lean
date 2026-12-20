@@ -1,0 +1,45 @@
+name: Verify Lean proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+      - name: Fetch the imported Mathlib modules
+        shell: bash
+        run: |
+          lean --version
+          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' NewformComparison/*.lean | sort -u)
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+      - name: Build all seven proof modules
+        run: lake build
+      - name: Print the hypotheses and compare the axiom report
+        shell: bash
+        run: |
+          lake env lean -j1 -DwarningAsError=true Statements.lean
+          lake env lean -j1 -DwarningAsError=true Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
+          diff -u axiom-report.txt "$RUNNER_TEMP/axioms.txt"
+          git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json

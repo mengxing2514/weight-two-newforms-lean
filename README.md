@@ -1,15 +1,19 @@
 # Local comparisons and threshold identities for weight two newforms
 
-Wenxuan Chen · [ORCID 0009-0007-1108-7147](https://orcid.org/0009-0007-1108-7147)
+Wenxuan Chen · [ORCID](https://orcid.org/0009-0007-1108-7147) · [Hexagon 2612.04936v1](https://hexagonmath.org/abs/2612.04936v1) · [Verification runs](https://github.com/mengxing2514/weight-two-newforms-lean/actions/workflows/verify.yml) · [Citation](CITATION.cff) · [MITNC-1.0](LICENSE)
 
 This Lean project checks selected algebraic arguments in Appendices A, D and E of *The Generalized Riemann Hypothesis for Weight Two Newforms, Their Symmetric Powers and Rankin–Selberg Convolutions*. The construction of the geometric data, the analytic argument and Theorem 1.1 remain paper proofs.
 
-## Results and inputs
+## Appendix G and the Lean statements
 
-* [Divisor](NewformComparison/Divisor.lean#L202) starts from two invertible residue minors of $M$ and $JM$ over a local ring. It proves the dual independence statements after passage to any quotient ring.
-* [Grading](NewformComparison/Grading.lean#L122) transfers intersection identities on the grades of a flag to its prefixes. [Fibre](NewformComparison/Fibre.lean#L53) supplies a bound when each grade has coordinates with the required inclusions, minors and zero detection.
-* [Charge](NewformComparison/Charge.lean) and [Local](NewformComparison/Local.lean) give a prefix error estimate and the model comparison. [Saturation](NewformComparison/Saturation.lean#L197) transfers the comparison to a fixed short interval using finite tests, convergence in rank distance, prefix identifications and exhaustion of the support.
-* [Thresholds](NewformComparison/Thresholds.lean#L46) proves a signed interpolation identity for $g+1$ distinct nodes. The proof also covers the choice of nonnegative weights, control of the age error and the finite prefix correction.
+Use `import NewformComparison`. The names below are relative to that namespace. [Statements.lean](Statements.lean) prints the hypotheses and conclusions.
+
+| Paper | Lean results | What the proofs establish |
+| --- | --- | --- |
+| Appendix D, residual sections | [`Divisor.divisor_and_jets_on_thickenings`](NewformComparison/Divisor.lean#L202) | Two invertible residue minors of $M$ and $JM$ give the dual independence statements over any quotient of the local ring. |
+| Appendix D, filtered intersections | [`Fibre.graded_bound_of_minors`](NewformComparison/Fibre.lean#L53), [`Grading.pencil_grading`](NewformComparison/Grading.lean#L122) | Given the coordinate maps and their detection property, the minors yield the graded bound. Equality on the grades passes to the prefixes of a flag. |
+| Appendix A, local comparison | [`Charge.excess_le`](NewformComparison/Charge.lean#L85), [`Local.graded_intersection`](NewformComparison/Local.lean#L30), [`Saturation.from_finite_charges`](NewformComparison/Saturation.lean#L197) | The prefix estimate and the model bound give exact intersection on a fixed interval, assuming the finite comparisons, convergence in rank distance, prefix identifications and exhaustion of the support. |
+| Appendix E, thresholds | [`eliminate_age`](NewformComparison/Thresholds.lean#L46), [`recover_phase`](NewformComparison/Thresholds.lean#L91), [`window_age_bound`](NewformComparison/Thresholds.lean#L216), [`correction_by_prefixes`](NewformComparison/Thresholds.lean#L245) in `Thresholds` | Interpolation at $g+1$ distinct nodes, positive weights, the age error bound and the finite prefix correction. |
 
 ### How to read the two comparison hypotheses
 
@@ -29,5 +33,11 @@ lake env lean Audit.lean
 ```
 
 The cache step is optional. [Statements.lean](Statements.lean) prints the types of selected definitions and results. [Audit.lean](Audit.lean) checks the axiom dependencies of the 56 public theorems in seven modules. In the [reference report](axiom-report.txt), two use no axioms and the other 54 use only `propext`, `Classical.choice` and `Quot.sound`. The explicit mathematical inputs are part of the theorem types.
+
+The [verification workflow](.github/workflows/verify.yml) builds the project, prints the statements and compares all 56 axiom checks with the reference report.
+
+## Citation and license
+
+Please cite [the project](CITATION.cff) and identify the commit you used. The original proofs, documentation and project files are available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and the other parties it defines. Lean, Mathlib and the other dependencies retain their own licenses.
 
 OpenAI Codex assisted with the mathematical arguments, the formalization and the verification.
