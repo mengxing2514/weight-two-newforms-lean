@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these Lean lemmas, please cite the project and identify the revision used."
+title: "Local comparisons and threshold identities for weight two newforms"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Wenxuan
+    orcid: "https://orcid.org/0009-0007-1108-7147"
+abstract: >-
+  Lean checks of selected local comparisons, filtered intersection bounds
+  and interpolation identities used in the study of weight two newforms.
+keywords:
+  - Lean 4
+  - local rings
+  - filtered subspaces
+  - Lagrange interpolation
