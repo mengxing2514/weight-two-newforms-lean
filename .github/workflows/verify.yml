@@ -31,9 +31,10 @@ jobs:
         shell: bash
         run: |
           lean --version
-          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' NewformComparison/*.lean | sort -u)
-          test "${#modules[@]}" -gt 0
-          lake exe cache get "${modules[@]}"
+          # Mathlib 4.6 expects source paths when hashing additional roots.
+          mapfile -t files < <(awk '/^import Mathlib\./ {gsub(/\./, "/", $2); print $2 ".lean"}' NewformComparison/*.lean | sort -u)
+          test "${#files[@]}" -gt 0
+          lake exe cache get "${files[@]}"
       - name: Build all seven proof modules
         run: lake build
       - name: Print the hypotheses and compare the axiom report
